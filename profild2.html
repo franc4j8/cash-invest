@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Binance Investissement - Profil & Revenu</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="asset/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="img.jpg">
+  <style>
+    body {
+      font-family: 'Montserrat', 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f2027 , #203a43, #2c5364);
+      color: #EAECEF;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .card {
+      background: linear-gradient(120deg, #2B2F36 80%, #3C4043 100%);
+      color: #EAECEF;
+      width: 100%;
+      max-width: 540px;
+      border-radius: 28px;
+      padding: 32px 28px 28px 28px;
+      box-shadow: 0 8px 32px rgba(240,185,11,0.15), 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+      border: 1.5px solid #56c65c;
+      animation: fadeInCard 1.1s cubic-bezier(.4,0,.2,1);
+    }
+    @keyframes fadeInCard {
+      from { opacity: 0; transform: translateY(40px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 160px; height: 160px;
+      background: radial-gradient(circle, #56c65c 0%, #fff0 80%);
+      border-radius: 50%;
+      z-index: 0;
+      animation: pulse 4s infinite ease-in-out;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); opacity: 0.15; }
+      50%    { transform: scale(1.18); opacity: 0.08; }
+    }
+    .card h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #77e57d;
+      z-index: 1;
+      position: relative;
+      letter-spacing: 0.5px;
+    }
+    .info {
+      display: flex;
+      align-items: center;
+      margin: 12px 0;
+      font-size: 1.08rem;
+      z-index: 1;
+      position: relative;
+      background: linear-gradient(90deg, #3C4043 80%, #2B2F36 100%);
+      border-radius: 12px;
+      padding: 8px 12px;
+      box-shadow: 0 2px 8px rgba(240,185,11,0.1);
+      transition: box-shadow 0.2s;
+    }
+    .info i {
+      width: 26px;
+      color: #56c65c;
+      margin-right: 12px;
+      font-size: 1.1em;
+    }
+    .info span {
+      font-weight: 600;
+      margin-right: 5px;
+      color: #EAECEF;
+    }
+    .highlight {
+      color: #6b876d;
+      font-weight: bold;
+      font-size: 1.1em;
+      letter-spacing: 0.5px;
+    }
+    .progress-container {
+      width: 100%;
+      background: #3C4043;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 32px;
+      margin-bottom: 18px;
+      border: 1.5px solid #a5f7aa;
+      box-shadow: 0 2px 8px rgba(240,185,11,0.2);
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      transition: width 0.5s cubic-bezier(.4,0,.2,1);
+      background: linear-gradient(90deg, #F0B90B 0%, #FCD34D 100%);
+      box-shadow: 0 2px 8px rgba(240,185,11,0.3);
+    }
+    .amount-display {
+      font-size: 1.25rem;
+      margin-bottom: 18px;
+      font-weight: 700;
+      color: #7be980;
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+    #blockMessage, #codeInputWrapper {
+      display: none;
+      color: #e53935;
+      margin-bottom: 15px;
+      text-align: center;
+      font-weight: 600;
+    }
+    input[type="text"] {
+      padding: 10px;
+      width: calc(100% - 22px);
+      border-radius: 8px;
+      border:1.5px solid #56c65c;
+      font-size: 1rem;
+      margin-bottom: 8px;
+      outline: none;
+      transition: border 0.2s;
+      background: #2B2F36;
+      color: #EAECEF;
+    }
+    input[type="text"]:focus {
+      border: 1.5px solid #56c65c;
+      background: #3C4043;
+    }
+    button {
+      padding: 10px 22px;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      background:linear-gradient(90deg,#a6e2a9,#284f2b);
+      color:#000;
+      font-weight: 700;
+      font-size: 1rem;
+      transition:transform 0.2s, background 0.2s;
+      margin-left: 6px;
+      margin-right: 6px;
+      box-shadow: 0 2px 8px rgba(240,185,11,0.3);
+    }
+    button:hover { transform:scale(1.05); background:linear-gradient(90deg,#FCD34D,#F0B90B);}
+    #completionButton { background:#56c65c; display:none; }
+    #completionButton:hover { background: #469548; }
+
+    /* WhatsApp bouton flottant */
+    .whatsapp-float {
+      position: fixed;
+      left: 25px;
+      bottom: 25px;
+      color: #25d366;
+      background: white;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      z-index: 999;
+      transition: background 0.3s, transform 0.3s;
+      text-decoration: none;
+    }
+    .whatsapp-float:hover {
+      background: #128c7e;
+      transform: scale(1.08);
+    }
+
+    /* Facebook bouton flottant */
+    .floating-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 60px;
+      height: 60px;
+      background-color: #3b5998;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      text-decoration: none;
+      font-size: 24px;
+      z-index: 1000;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+    .floating-btn:hover {
+      transform: scale(1.1);
+      background-color: #2d4373;
+    }
+
+    /* Bloc d'explication */
+    .explain-block {
+      background: linear-gradient(120deg, #2B2F36 80%, #3C4043 100%);
+      border: 1.5px solid #56c65c;
+      border-radius: 18px;
+      padding: 18px 22px;
+      margin: 0 auto 22px auto;
+      max-width: 540px;
+      box-shadow: 0 2px 8px rgba(240,185,11,0.15);
+      color: #EAECEF;
+      font-size: 1.08rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      animation: fadeInCard 1.1s cubic-bezier(.4,0,.2,1);
+    }
+    .explain-block i {
+      font-size: 1.5rem;
+      margin-top: 2px;
+      color: #56c65c;
+      flex-shrink: 0;
+    }
+    .explain-block .fa-info-circle { color: #56c65c; }
+    .explain-block .fa-lock { color: #8fe093; }
+    .explain-block .fa-shield-alt { color: #bfefc2; }
+    @media (max-width: 600px) {
+      .card, .explain-block { padding: 16px 6vw; }
+      .card { max-width: 98vw; }
+      .explain-block { max-width: 98vw; }
+      .whatsapp-float, .floating-btn { width: 48px; height: 48px; font-size: 1.5rem;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SECTION PROFIL -->
+  <div class="card" id="profileCard">
+    <h2><i class="fas fa-user-circle"></i> cash Investment - Profil</h2>
+    <div id="infos">
+      <p>Aucun profil trouvé. Veuillez remplir le formulaire.</p>
+    </div>
+  </div>
+
+  <!-- SECTION PROGRESSION -->
+  <div class="card">
+    <h2><i class="fas fa-chart-line"></i> Génération de votre revenu</h2>
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="amount-display" id="amountDisplay">0 FCFA</div>
+    <div id="blockMessage">⛔ Code requis pour continuer.</div>
+    <div id="codeInputWrapper">
+      <input type="text" id="codeInput" placeholder="Entrez le code ici">
+      <a href="https://wa.me/+17055304537?text=Bonjour%20!%20j'aimerais%20débuter%20mon%20investissement%20,%20comment%20procéder"  target="_blank" title="Contactez-nous sur WhatsApp">
+    <button>commencer</button> 
+  </a>
+    </div>
+    <button id="completionButton" onclick="showCompletionPopup()">Terminer</button>
+  </div>
+
+  <!-- Blocs d'explication et sécurité -->
+  <div class="explain-block">
+    <i class="fas fa-shield-alt"></i>
+    <div>
+      <div style="font-weight:700; color:#56c65c;">Sécurité maximale</div>
+      <div>Toutes vos transactions sont protégées par un chiffrement avancé. Nous ne partageons jamais vos données personnelles avec des tiers.</div>
+    </div>
+  </div>
+ 
+  <div class="explain-block">
+    <i class="fas fa-user-shield"></i>
+    <div>
+      <div style="font-weight:700; color:#56c65c;">Protection des données</div>
+      <div>Vos informations sont stockées de manière sécurisée et ne sont accessibles qu'à vous. Nous utilisons des protocoles de sécurité avancés.</div>
+    </div>
+
+  <a href="https://wa.me/+17055304537?text=Bonjour%20!%20j'aimerais%20débuter%20mon%20investissement%20,%20comment%20procéder" class="whatsapp-float" target="_blank" title="Contactez-nous sur WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  
+
+  <script>
+    // --- Chargement du profil ---
+    const data = JSON.parse(localStorage.getItem('profilInvestisseur'));
+    const infos = document.getElementById('infos');
+    if (data) {
+      infos.innerHTML = `
+        <div class="info"><i class="fas fa-user"></i><span>Nom :</span>${data.nom}</div>
+        <div class="info"><i class="fas fa-flag"></i><span>Pays :</span>${data.pays}</div>
+        <div class="info"><i class="fas fa-phone"></i><span>Téléphone :</span>${data.indicatif} ${data.telephone}</div>
+        <div class="info"><i class="fas fa-credit-card"></i><span>Paiement :</span>${data.paiement}</div>
+        <div class="info"><i class="fas fa-money-bill-wave"></i><span>Investi :</span>${data.montant} ${data.devise}</div>
+        <div class="info"><i class="fas fa-chart-line"></i><span>Revenu attendu :</span><span class="highlight">${data.revenu} ${data.devise}</span></div>
+      `;
+    }
+
+    // --- Paramètres progression ---
+    const targetAmount = data ? parseInt(data.revenu) : 100000;
+    const currency     = data ? data.devise          : "FCFA";
+    let progress       = 0, currentCheckpoint = 0, progressInterval;
+
+    const checkpoints = [0, 50, 80];
+    const codes       = ["CODE0", "CODEE15", "CODE10"];
+    const errorMsg    = [
+      "❌ Veuillez verser votre premier investissement et entrez le code reçu.",
+      "❌ Veuillez payer les frais de conversions.",
+      "❌ Veuillez entrer le code pour débloquer à 87%."
+    ];
+
+    function startProgress() {
+      document.getElementById("blockMessage").style.display = "none";
+      document.getElementById("codeInputWrapper").style.display = "none";
+      progressInterval = setInterval(() => {
+        if (progress >= 100) {
+          clearInterval(progressInterval);
+          return document.getElementById("completionButton").style.display = "inline-block";
+        }
+        if (progress === checkpoints[currentCheckpoint]) {
+          clearInterval(progressInterval);
+          document.getElementById("blockMessage").textContent = errorMsg[currentCheckpoint];
+          document.getElementById("blockMessage").style.display = "block";
+          document.getElementById("codeInputWrapper").style.display = "block";
+          return;
+        }
+        progress++;
+        const amt = Math.floor((progress/100)*targetAmount).toLocaleString();
+        document.getElementById("progressBar").style.width = `${progress}%`;
+        document.getElementById("amountDisplay").textContent = `${amt} ${currency}`;
+      }, 800);
+    }
+
+    function submitCode() {
+      const val = document.getElementById("codeInput").value.trim();
+      if (val === codes[currentCheckpoint]) {
+        currentCheckpoint++;
+        document.getElementById("codeInput").value = "";
+        startProgress();
+      } else {
+        alert("⛔ Code incorrect. Réessayez.");
+      }
+    }
+
+    // Lancement auto au chargement
+    window.onload = startProgress;
+
+    function showCompletionPopup() {
+      // Créer un conteneur pour le pop-up
+      const popup = document.createElement("div");
+      popup.style.position = "fixed";
+      popup.style.top = "50%";
+      popup.style.left = "50%";
+      popup.style.transform = "translate(-50%, -50%)";
+      popup.style.background = "#fff";
+      popup.style.color = "#232946";
+      popup.style.padding = "24px";
+      popup.style.borderRadius = "16px";
+      popup.style.boxShadow = "0 4px 24px rgba(0, 80, 180, 0.18)";
+      popup.style.textAlign = "center";
+      popup.style.zIndex = "1000";
+      popup.style.minWidth = "260px";
+      popup.style.maxWidth = "90vw";
+      popup.style.fontFamily = "'Montserrat', 'Segoe UI', sans-serif";
+
+      // Ajouter un message de félicitations
+      const message = document.createElement("p");
+      message.textContent = "🎉 Félicitations ! Vous avez terminé.";
+      message.style.marginBottom = "20px";
+      message.style.fontWeight = "700";
+      message.style.fontSize = "1.15rem";
+      popup.appendChild(message);
+
+      // Ajouter un bouton de redirection
+      const redirectButton = document.createElement("button");
+      redirectButton.textContent = "Recevoir mes gains";
+      redirectButton.style.padding = "10px 22px";
+      redirectButton.style.background = "#F0B90B";
+      redirectButton.style.color = "#000";
+      redirectButton.style.border = "none";
+      redirectButton.style.borderRadius = "8px";
+      redirectButton.style.cursor = "pointer";
+      redirectButton.style.transition = "background 0.3s ease";
+      redirectButton.style.fontWeight = "700";
+      redirectButton.style.marginBottom = "10px";
+      redirectButton.onclick = () => {
+        window.location.href = "https://investissement.trk11.site";
+      };
+      redirectButton.onmouseover = () => {
+        redirectButton.style.background = "#FCD34D";
+      };
+      redirectButton.onmouseout = () => {
+        redirectButton.style.background = "#56c65c";
+      };
+      popup.appendChild(redirectButton);
+
+      // Ajouter un bouton pour fermer le pop-up
+      const closeButton = document.createElement("button");
+      closeButton.textContent = "Fermer";
+      closeButton.style.marginTop = "10px";
+      closeButton.style.marginLeft = "10px";
+      closeButton.style.padding = "10px 22px";
+      closeButton.style.background = "#e53935";
+      closeButton.style.color = "#fff";
+      closeButton.style.border = "none";
+      closeButton.style.borderRadius = "8px";
+      closeButton.style.cursor = "pointer";
+      closeButton.style.transition = "background 0.3s ease";
+      closeButton.style.fontWeight = "700";
+      closeButton.onclick = () => {
+        document.body.removeChild(popup);
+      };
+      closeButton.onmouseover = () => {
+        closeButton.style.background = "#b71c1c";
+      };
+      closeButton.onmouseout = () => {
+        closeButton.style.background = "#e53935";
+      };
+      popup.appendChild(closeButton);
+
+      document.body.appendChild(popup);
+    }
+  </script>
+</body>
+</html>
